@@ -5,9 +5,10 @@ import 'package:flutter/material.dart';
 import '../../l10n/app_localizations.dart';
 import '../../state/tour_state.dart';
 import '../../theme/app_theme.dart';
+import '../wide/wide.dart';
 
-(String, String) tourStepText(AppLocalizations l, int step) => switch (step) {
-      0 => (l.tourMapTitle, l.tourMapBody),
+(String, String) tourStepText(AppLocalizations l, int step, {bool wide = false}) => switch (step) {
+      0 => (l.tourMapTitle, wide ? l.tourListBody : l.tourMapBody),
       1 => (l.tourChipsTitle, l.tourChipsBody),
       2 => (l.tabHelpFirst, l.tourHelpBody),
       3 => (l.tourWatchTitle, l.tourWatchBody),
@@ -25,7 +26,7 @@ class TourCard extends StatelessWidget {
   Widget build(BuildContext context) {
     final l = AppLocalizations.of(context)!;
     final text = Theme.of(context).textTheme;
-    final (title, body) = tourStepText(l, step);
+    final (title, body) = tourStepText(l, step, wide: isWide(context));
     final last = step == tourStepCount - 1;
     return Material(
       key: const ValueKey('tour-card'),

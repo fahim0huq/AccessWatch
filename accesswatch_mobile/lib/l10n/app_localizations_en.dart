@@ -1202,7 +1202,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String trySampleSpot(String place) {
-    return 'Try a sample spot in $place';
+    return 'Try a sample spot: $place';
   }
 
   @override
@@ -1750,6 +1750,31 @@ class AppLocalizationsEn extends AppLocalizations {
   String tourStepOf(String n, String total) {
     return 'STEP $n OF $total';
   }
+
+  @override
+  String get allAreas => 'All areas';
+
+  @override
+  String filterVehicleShort(String count) {
+    return 'Vehicle $count';
+  }
+
+  @override
+  String get legendRadarArea => 'Area covered by the radar map';
+
+  @override
+  String routeByWater(String km) {
+    return '$km km of it by water';
+  }
+
+  @override
+  String depthShort(String mean, String max) {
+    return 'About $mean m deep on average, up to about $max m';
+  }
+
+  @override
+  String get tourListBody =>
+      'This list shows the areas that are cut off or hard to reach, most urgent first. Click one to see it on the map.';
 
   @override
   String get tourMapTitle => 'Start here';

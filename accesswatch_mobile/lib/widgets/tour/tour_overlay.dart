@@ -7,11 +7,13 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../l10n/app_localizations.dart';
 import '../../state/tour_state.dart';
 import '../../theme/app_theme.dart';
+import '../wide/wide.dart';
 import 'tour_card.dart';
 
 /// Room between the hole and the card, for the pointer.
 const _gap = 14.0;
 const _margin = 12.0;
+const _wideCard = 440.0;
 
 class TourOverlay extends ConsumerStatefulWidget {
   const TourOverlay({super.key});
@@ -82,6 +84,10 @@ class _TourOverlayState extends ConsumerState<TourOverlay> {
         final room = hole == null
             ? 0.0
             : (below ? size.height - hole.bottom : hole.top) - _gap - _margin - MediaQuery.paddingOf(context).vertical / 2;
+        // On a wide screen the card stays near its control instead of filling the width.
+        final side = isWide(context) && hole != null
+            ? (hole.center.dx - _wideCard / 2).clamp(_margin, size.width - _wideCard - _margin)
+            : null;
         return Stack(
           children: [
             // The dim layer takes every tap: only the card answers during the tour.
@@ -100,8 +106,9 @@ class _TourOverlayState extends ConsumerState<TourOverlay> {
                 child: ExcludeSemantics(child: CustomPaint(size: const Size(20, 10), painter: _PointerPainter(below))),
               ),
               Positioned(
-                left: _margin,
-                right: _margin,
+                left: side ?? _margin,
+                right: side == null ? _margin : null,
+                width: side == null ? null : _wideCard,
                 top: below ? hole.bottom + _gap : null,
                 bottom: below ? null : size.height - hole.top + _gap,
                 child: ConstrainedBox(

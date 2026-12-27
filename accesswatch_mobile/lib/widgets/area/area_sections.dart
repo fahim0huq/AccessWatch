@@ -125,6 +125,13 @@ String riskChipText(AppLocalizations l, RiskLevel level) => switch (level) {
       RiskLevel.low => l.riskChipLow,
     };
 
+/// The depot warning beside a route, as the data's flags have it; null for a confirmed depot.
+String? depotNoteFor(AppLocalizations l, Set<QualityFlag> flags) => flags.contains(QualityFlag.depotAutoSelected)
+    ? l.warnDepotAutoSelected
+    : flags.contains(QualityFlag.depotAssumed)
+    ? l.routesIllustrativeShort
+    : null;
+
 /// Distance, time, bridges to check and the risk, for the safest route.
 class SafestRouteCard extends ConsumerWidget {
   final Mission mission;
@@ -138,11 +145,7 @@ class SafestRouteCard extends ConsumerWidget {
     final text = Theme.of(context).textTheme;
     final r = mission.safest;
     final flags = ref.watch(loadedBundleProvider).manifest.qualityFlags;
-    final depotNote = flags.contains(QualityFlag.depotAutoSelected)
-        ? l.warnDepotAutoSelected
-        : flags.contains(QualityFlag.depotAssumed)
-            ? l.routesIllustrativeShort
-            : null;
+    final depotNote = depotNoteFor(l, flags);
     return AppCard(
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,

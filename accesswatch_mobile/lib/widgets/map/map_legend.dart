@@ -21,11 +21,11 @@ BoxDecoration _panel() => BoxDecoration(
   border: Border.all(color: AppColors.line),
 );
 
-class _Row extends StatelessWidget {
+class LegendRow extends StatelessWidget {
   final Widget sample;
   final String label;
 
-  const _Row(this.sample, this.label);
+  const LegendRow(this.sample, this.label, {super.key});
 
   @override
   Widget build(BuildContext context) => Padding(
@@ -40,7 +40,7 @@ class _Row extends StatelessWidget {
   );
 }
 
-Widget _swatch(Color color) => Container(
+Widget legendSwatch(Color color) => Container(
   width: 22,
   height: 13,
   decoration: BoxDecoration(
@@ -75,7 +75,7 @@ class _LinePainter extends CustomPainter {
   bool shouldRepaint(_LinePainter old) => old.color != color || old.dashed != dashed;
 }
 
-Widget _line(Color color, {bool dashed = false}) =>
+Widget legendLine(Color color, {bool dashed = false}) =>
     CustomPaint(size: const Size(22, 10), painter: _LinePainter(color, dashed));
 
 class MapLegend extends ConsumerWidget {
@@ -99,18 +99,18 @@ class MapLegend extends ConsumerWidget {
             Text(l.legendTitle, style: _title),
             const SizedBox(height: 6),
             for (final depth in const [DepthClass.shallow, DepthClass.medium, DepthClass.deep])
-              _Row(_swatch(depthColor(depth)), '${l.depthClass(depth)} ${l.depthRange(depth, limits, fmt)}'),
-            _Row(_swatch(AppColors.floodMedium.withValues(alpha: 0.35)), l.layerFlood),
-            _Row(_swatch(AppColors.floodBaseline.withValues(alpha: 0.6)), l.layerBaseline),
-            _Row(_swatch(AppColors.boat.withValues(alpha: 0.6)), l.legendEms),
-            _Row(_line(AppColors.floodMedium), l.legendRoad),
+              LegendRow(legendSwatch(depthColor(depth)), '${l.depthClass(depth)} ${l.depthRange(depth, limits, fmt)}'),
+            LegendRow(legendSwatch(AppColors.floodMedium.withValues(alpha: 0.35)), l.layerFlood),
+            LegendRow(legendSwatch(AppColors.floodBaseline.withValues(alpha: 0.6)), l.layerBaseline),
+            LegendRow(legendSwatch(AppColors.boat.withValues(alpha: 0.6)), l.legendEms),
+            LegendRow(legendLine(AppColors.floodMedium), l.legendRoad),
             for (final mode in const [AccessMode.boat, AccessMode.highClearanceTruck])
-              _Row(_swatch(modeMapColor(mode).withValues(alpha: 0.6)), modeWords(l, mode)),
-            _Row(_line(AppColors.safestRoute), l.legendSafest),
-            _Row(_line(AppColors.shortestRoute, dashed: true), l.legendShortest),
+              LegendRow(legendSwatch(modeMapColor(mode).withValues(alpha: 0.6)), modeWords(l, mode)),
+            LegendRow(legendLine(AppColors.safestRoute), l.legendSafest),
+            LegendRow(legendLine(AppColors.shortestRoute, dashed: true), l.legendShortest),
             for (final type in ServiceType.values)
-              _Row(Icon(serviceIcon(type), size: 15, color: AppColors.brand), l.serviceType(type)),
-            _Row(const Icon(Icons.navigation_rounded, size: 15, color: AppColors.flood), l.legendMe),
+              LegendRow(Icon(serviceIcon(type), size: 15, color: AppColors.brand), l.serviceType(type)),
+            LegendRow(const Icon(Icons.navigation_rounded, size: 15, color: AppColors.flood), l.legendMe),
             const SizedBox(height: 6),
             Text(l.depthEstimateWarning, style: const TextStyle(color: AppColors.boatText, fontSize: 14)),
           ],
@@ -158,9 +158,9 @@ class CompareLegend extends ConsumerWidget {
             ],
           ),
           const SizedBox(height: 6),
-          _Row(_swatch(_hex(c.colors['both']!)), l.compareBoth(km2(c.both))),
-          _Row(_swatch(_hex(c.colors['only_ours']!)), l.compareOnlyOurs(km2(c.onlyOurs))),
-          _Row(_swatch(_hex(c.colors['only_ems']!)), l.compareOnlyEms(km2(c.onlyEms))),
+          LegendRow(legendSwatch(_hex(c.colors['both']!)), l.compareBoth(km2(c.both))),
+          LegendRow(legendSwatch(_hex(c.colors['only_ours']!)), l.compareOnlyOurs(km2(c.onlyOurs))),
+          LegendRow(legendSwatch(_hex(c.colors['only_ems']!)), l.compareOnlyEms(km2(c.onlyEms))),
           const SizedBox(height: 4),
           Text(l.compareIou(fmt.score(c.iou)), style: _text),
           Text(

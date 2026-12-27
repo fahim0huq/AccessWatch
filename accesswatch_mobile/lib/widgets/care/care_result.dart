@@ -2,12 +2,10 @@
 // high-clearance truck or someone on foot can get there.
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:go_router/go_router.dart';
 import 'package:latlong2/latlong.dart' show LatLng;
 
 import '../../data/routing.dart';
 import '../../l10n/app_localizations.dart';
-import '../../router.dart';
 import '../../state/care_state.dart';
 import '../../state/providers.dart';
 import '../../theme/app_theme.dart';
@@ -16,6 +14,7 @@ import '../area/area_sections.dart' show CardTitle;
 import '../ui/kit.dart';
 import 'care_common.dart';
 import 'route_cards.dart';
+import '../wide/wide.dart';
 
 String careRowLabel(AppLocalizations l, CareMode mode) => switch (mode) {
       CareMode.car => l.byCar,
@@ -28,7 +27,7 @@ void showCareRouteOnMap(BuildContext context, WidgetRef ref, CareMode mode, Clin
   final g = ref.read(loadedBundleProvider).graph;
   final points = [for (final n in r.route.nodes) LatLng(g.lat[n], g.lon[n])];
   ref.read(careRouteOnMapProvider.notifier).state = CareRouteOnMap(points, r, mode);
-  context.go(AppRoutes.map);
+  showMap(context);
 }
 
 class CareResultCard extends ConsumerWidget {
