@@ -31,7 +31,7 @@ List<Widget> mapLayerList(
   final layers = ref.watch(mapLayersProvider);
   final compare = layers.contains(MapLayer.compare);
   final b = bundle.manifest.bounds;
-  // An area chosen from Help first shows its own routes even with the routes layer off.
+  // An area chosen from Who needs help shows its own routes even with the routes layer off.
   final showRoutes =
       layers.contains(MapLayer.routes) ||
       ref.watch(selectedPocketIdProvider) != null ||

@@ -24,9 +24,6 @@ class AppLocalizationsEn extends AppLocalizations {
   String get retry => 'Try again';
 
   @override
-  String get eventMozambique2026 => 'Mozambique flood, January 2026';
-
-  @override
   String floodAreaKm2(String area) {
     return '$area km²';
   }
@@ -446,6 +443,13 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get routesIllustrative =>
       'Distances and times are estimates, and the route starts from the auto-selected depot.';
+
+  @override
+  String get routesIllustrativeAssumed =>
+      'Distances and times are estimates, and the route starts from the assumed aid depot.';
+
+  @override
+  String get routesIllustrativePlain => 'Distances and times are estimates.';
 
   @override
   String get sheetServiceType => 'Type';
@@ -892,6 +896,20 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
+  String sourceEmsName(String activation) {
+    return 'Copernicus Emergency Management Service, $activation';
+  }
+
+  @override
+  String get sourceEmsUse =>
+      'The official flood map. Used to calibrate our flood map, and shown in Compare and the EMS layer.';
+
+  @override
+  String sourceEmsCredit(String year, String activation) {
+    return 'Credit: Copernicus Emergency Management Service (© $year European Union), $activation';
+  }
+
+  @override
   String sourceLicence(String licence) {
     return 'Licence: $licence';
   }
@@ -954,7 +972,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get mapSemanticsLabel =>
-      'Flood map. The same areas are listed on the Help first tab.';
+      'Flood map. The same areas are listed on the Who needs help tab.';
 
   @override
   String alreadyAtClinic(String clinic) {
@@ -1183,7 +1201,9 @@ class AppLocalizationsEn extends AppLocalizations {
   String get findCareSubtitle => 'The nearest clinic you can reach, and how';
 
   @override
-  String get trySampleSpot => 'Try a sample spot in Chókwè';
+  String trySampleSpot(String place) {
+    return 'Try a sample spot in $place';
+  }
 
   @override
   String get sampleNotice => 'Sample location, not your position';
@@ -1648,7 +1668,12 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get liveEventsEmpty =>
-      'No live events connected yet. When live satellite data is connected, current floods and flooding from cyclones will appear here. For now only the January 2026 Mozambique flood has data.';
+      'No live events connected yet. When live satellite data is connected, current floods and flooding from cyclones will appear here.';
+
+  @override
+  String liveEventsOnly(String event, String month) {
+    return 'For now only one event has data: $event, $month.';
+  }
 
   @override
   String get selectHint => 'Tap to place a box, or drag to draw one.';

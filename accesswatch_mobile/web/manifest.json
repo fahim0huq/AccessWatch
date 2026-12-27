@@ -1,12 +1,12 @@
 {
-    "name": "accesswatch_mobile",
-    "short_name": "accesswatch_mobile",
+    "name": "AccessWatch",
+    "short_name": "AccessWatch",
     "start_url": ".",
     "display": "standalone",
-    "background_color": "#0175C2",
-    "theme_color": "#0175C2",
-    "description": "A new Flutter project.",
-    "orientation": "portrait-primary",
+    "background_color": "#5B3FD1",
+    "theme_color": "#5B3FD1",
+    "description": "Who a flood has cut off, and how to reach them.",
+    "orientation": "any",
     "prefer_related_applications": false,
     "icons": [
         {

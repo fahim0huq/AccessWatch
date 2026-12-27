@@ -29,6 +29,7 @@ class _CareScreenState extends ConsumerState<CareScreen> with ShowsLocation {
     final location = ref.watch(locationControllerProvider);
     final spot = ref.watch(mySpotProvider);
     final sample = ref.watch(sampleSpotProvider);
+    final samplePlace = ref.watch(sampleSpotPlaceProvider);
     return Scaffold(
       backgroundColor: Colors.transparent,
       body: SafeArea(
@@ -57,11 +58,11 @@ class _CareScreenState extends ConsumerState<CareScreen> with ShowsLocation {
                     label: location.wanted && location.position == null ? l.mySpotWaiting : l.useMyLocation,
                     onPressed: () => requestLocation(context, ref),
                   ),
-                  if (sample != null) ...[
+                  if (sample != null && samplePlace != null) ...[
                     const SizedBox(height: 12),
                     BigButton.secondary(
                       icon: Icons.place_rounded,
-                      label: l.trySampleSpot,
+                      label: l.trySampleSpot(samplePlace),
                       onPressed: () => ref.read(locationControllerProvider.notifier).setSamplePosition(sample.point),
                     ),
                   ],

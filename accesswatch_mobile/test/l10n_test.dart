@@ -19,4 +19,13 @@ void main() {
     expect(en['warnClassifierCalibrated'], contains('{classifierIou}'));
     expect(en['warnValidationProductOrder'], contains('{hours}'));
   });
+
+  test('no event, place or month of the current flood is typed into the text', () {
+    for (final file in ['app_en.arb', 'app_pt.arb']) {
+      final text = File('lib/l10n/$file').readAsStringSync();
+      for (final word in ['Chókwè', 'Guija', 'Mozambique', 'Moçambique', '2026']) {
+        expect(text, isNot(contains(word)), reason: '$file: $word');
+      }
+    }
+  });
 }

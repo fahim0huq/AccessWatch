@@ -149,6 +149,15 @@ class Quality {
   /// The notebook's limits, in English. The app shows its own translated wording.
   List<String> get limitations => (report['limitations'] as List<dynamic>? ?? const []).cast<String>();
 
+  /// The EMS activation, from the product name ("EMSR857_AOI01_..." gives "EMSR857").
+  String get emsActivation => ems.product.split('_').first;
+
+  /// The activation's page, as the data gives it; null if it gives none for this activation.
+  String? get emsUrl {
+    final url = (sources['Validation reference'] as Map<String, dynamic>?)?['better_alternative'] as String?;
+    return url != null && url.contains(emsActivation) ? url : null;
+  }
+
   String? get nisarMaturity => (sources['NISAR GCOV'] as Map<String, dynamic>?)?['maturity'] as String?;
 
   List<DataSource> get dataSources => [

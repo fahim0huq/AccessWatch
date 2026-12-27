@@ -323,7 +323,7 @@ void main() {
       }
     });
 
-    testWidgets('the big button opens Help first; the line opens About', (tester) async {
+    testWidgets('the big button opens Who needs help; the line opens About', (tester) async {
       await openMap(tester);
       await tester.tap(find.text(en.seeWhoNeedsHelp));
       await tester.pumpAndSettle();
@@ -371,7 +371,7 @@ void main() {
       await tester.tapAt(tester.getTopLeft(find.byType(FlutterMap)) + clear);
       await tester.pumpAndSettle();
       expect(find.textContaining(RegExp('${en.routeSafestLabel}|${en.routeShortestLabel}')), findsWidgets);
-      expect(find.text(en.routesIllustrative), findsOneWidget);
+      expect(find.text(en.routesIllustrativeAssumed), findsOneWidget);
     });
 
     testWidgets('a tap on a service opens its sheet, and clinics show their status', (tester) async {

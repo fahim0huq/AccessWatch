@@ -79,7 +79,7 @@ class _PocketAreasLayerState extends ConsumerState<PocketAreasLayer> {
   }
 }
 
-/// Area pills: the mode icon and the area's place in Help first. The words are
+/// Area pills: the mode icon and the area's place in Who needs help. The words are
 /// in the screen-reader label; the icon and the colour say boat or truck.
 /// Pills that would cover a higher-ranked one wait until the map is zoomed in.
 class PocketLabelsLayer extends ConsumerWidget {

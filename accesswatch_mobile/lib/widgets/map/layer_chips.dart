@@ -8,6 +8,7 @@ import '../../l10n/app_localizations.dart';
 import '../../state/map_state.dart';
 import '../../theme/app_theme.dart';
 import '../ui/mode_look.dart';
+import 'feature_layers.dart' show serviceIcon;
 
 /// One chip: its layer, its word, and the colours of what the map draws for it.
 class LayerChipSpec {
@@ -15,11 +16,14 @@ class LayerChipSpec {
   final String Function(AppLocalizations) label;
   final List<Color> dots;
 
-  const LayerChipSpec(this.layer, this.label, this.dots);
+  /// The map marker's own icon, for places: they share one colour, so shape tells them apart.
+  final IconData? icon;
+
+  const LayerChipSpec(this.layer, this.label, this.dots, {this.icon});
 }
 
 /// Dot colours match the map: the flood fill, the area colours by mode, the
-/// safest-route line, and the place markers.
+/// safest-route line. Places show their marker icon instead.
 final layerChips = [
   LayerChipSpec(MapLayer.flood, (l) => l.chipFlood, const [mapFloodColor]),
   LayerChipSpec(MapLayer.pockets, (l) => l.chipAreas, [
@@ -27,9 +31,9 @@ final layerChips = [
     modeMapColor(AccessMode.highClearanceTruck),
   ]),
   LayerChipSpec(MapLayer.routes, (l) => l.chipRoutes, const [AppColors.safestRoute]),
-  LayerChipSpec(MapLayer.clinics, (l) => l.chipClinics, const [AppColors.brand]),
-  LayerChipSpec(MapLayer.markets, (l) => l.chipMarkets, const [AppColors.brand]),
-  LayerChipSpec(MapLayer.shelters, (l) => l.chipShelters, const [AppColors.brand]),
+  LayerChipSpec(MapLayer.clinics, (l) => l.chipClinics, const [AppColors.brand], icon: serviceIcon(ServiceType.clinic)),
+  LayerChipSpec(MapLayer.markets, (l) => l.chipMarkets, const [AppColors.brand], icon: serviceIcon(ServiceType.market)),
+  LayerChipSpec(MapLayer.shelters, (l) => l.chipShelters, const [AppColors.brand], icon: serviceIcon(ServiceType.shelter)),
 ];
 
 /// Visible chip height; the tap target around it is 48 dp.
@@ -55,6 +59,7 @@ class LayerChipRow extends ConsumerWidget {
                 key: ValueKey('layer-chip-${chip.layer.name}'),
                 label: chip.label(l),
                 dots: chip.dots,
+                icon: chip.icon,
                 selected: on.contains(chip.layer),
                 onTap: () => ref.read(mapLayersProvider.notifier).setVisible(chip.layer, !on.contains(chip.layer)),
               ),
@@ -65,14 +70,22 @@ class LayerChipRow extends ConsumerWidget {
   }
 }
 
-/// On: filled brand colour, check icon, white words. Off: white, coloured dot, dark words.
+/// On: filled brand colour, check icon, white words. Off: white, coloured dot or place icon, dark words.
 class LayerChip extends StatelessWidget {
   final String label;
   final List<Color> dots;
+  final IconData? icon;
   final bool selected;
   final VoidCallback onTap;
 
-  const LayerChip({super.key, required this.label, required this.dots, required this.selected, required this.onTap});
+  const LayerChip({
+    super.key,
+    required this.label,
+    required this.dots,
+    this.icon,
+    required this.selected,
+    required this.onTap,
+  });
 
   @override
   Widget build(BuildContext context) {
@@ -105,6 +118,8 @@ class LayerChip extends StatelessWidget {
                 children: [
                   if (selected)
                     const Icon(Icons.check_rounded, size: 18, color: AppColors.surface)
+                  else if (icon != null)
+                    Icon(icon, size: 18, color: dots.first)
                   else
                     for (final dot in dots)
                       Container(

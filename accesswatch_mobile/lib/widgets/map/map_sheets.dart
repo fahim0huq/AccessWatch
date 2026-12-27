@@ -33,7 +33,12 @@ void showRoutesSheet(BuildContext context, List<RouteLine> routes) {
       controller: controller,
       padding: const EdgeInsets.all(20),
       children: [
-        Text(l.routesIllustrative, style: const TextStyle(color: AppColors.boat, fontSize: 11.5)),
+        Consumer(
+          builder: (_, ref, _) => Text(
+            l.routesNote(ref.watch(loadedBundleProvider).manifest.qualityFlags),
+            style: const TextStyle(color: AppColors.boat, fontSize: 11.5),
+          ),
+        ),
         const SizedBox(height: 12),
         for (final route in routes) _RouteCard(route: route),
       ],

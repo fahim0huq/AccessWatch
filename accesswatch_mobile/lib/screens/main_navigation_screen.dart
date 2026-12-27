@@ -40,7 +40,7 @@ class BundleGate extends ConsumerWidget {
   }
 }
 
-/// The five slots of the floating bar: Map, Help first, Watch, Find care, About.
+/// The five slots of the floating bar: Map, Who needs help, Watch, Find care, About.
 class MainNavigationScreen extends ConsumerWidget {
   final StatefulNavigationShell shell;
 

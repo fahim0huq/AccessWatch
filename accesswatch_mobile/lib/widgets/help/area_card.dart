@@ -10,7 +10,7 @@ import '../ui/kit.dart';
 import '../ui/look.dart';
 import '../ui/mode_look.dart';
 
-/// One area in Help first. The most urgent one is [emphasised]: a coloured
+/// One area in Who needs help. The most urgent one is [emphasised]: a coloured
 /// border, bigger type and its own Open button. The others are compact rows.
 class AreaCard extends ConsumerWidget {
   final RankedMission ranked;

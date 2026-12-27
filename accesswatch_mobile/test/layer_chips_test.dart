@@ -132,4 +132,14 @@ void main() {
       expect(tester.takeException(), isNull);
     });
   }
+
+  test('place chips differ by icon, each the same as its map marker', () {
+    final icons = {for (final c in layerChips) if (c.icon != null) c.layer: c.icon};
+    expect(icons, {
+      MapLayer.clinics: serviceIcon(ServiceType.clinic),
+      MapLayer.markets: serviceIcon(ServiceType.market),
+      MapLayer.shelters: serviceIcon(ServiceType.shelter),
+    });
+    expect(icons.values.toSet(), hasLength(3));
+  });
 }

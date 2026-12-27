@@ -113,7 +113,7 @@ class PriorityTermsSection extends StatelessWidget {
   }
 }
 
-/// What to confirm on the ground. Ticks last for this session.
+/// What to confirm on the ground. Ticks are saved on this device.
 class VerifyChecklist extends ConsumerWidget {
   final Mission mission;
 

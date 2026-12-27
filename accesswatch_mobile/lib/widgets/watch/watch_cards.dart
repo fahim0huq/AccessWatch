@@ -182,12 +182,18 @@ class SelectionResultCard extends ConsumerWidget {
 }
 
 /// No live feed is connected: say so plainly.
-class LiveEventsEmpty extends StatelessWidget {
+class LiveEventsEmpty extends ConsumerWidget {
   const LiveEventsEmpty({super.key});
 
   @override
-  Widget build(BuildContext context) {
+  Widget build(BuildContext context, WidgetRef ref) {
     final l = AppLocalizations.of(context)!;
+    final event = ref.watch(availableEventsProvider).firstOrNull;
+    final month = Fmt.of(context).monthYear(ref.watch(loadedBundleProvider).manifest.dates.nisarAfter);
+    final words = [
+      l.liveEventsEmpty,
+      if (event != null) l.liveEventsOnly(event.name(Localizations.localeOf(context).languageCode), month),
+    ].join(' ');
     return AppCard(
       key: const ValueKey('live-events-empty'),
       child: Row(
@@ -195,7 +201,7 @@ class LiveEventsEmpty extends StatelessWidget {
         children: [
           const IconTile(icon: Icons.cloud_off_rounded, tone: Tone.neutral),
           const SizedBox(width: 14),
-          Expanded(child: Text(l.liveEventsEmpty, style: Theme.of(context).textTheme.bodyMedium)),
+          Expanded(child: Text(words, style: Theme.of(context).textTheme.bodyMedium)),
         ],
       ),
     );

@@ -1,4 +1,4 @@
-// The floating bottom bar: Map, Help first, the raised round Watch button,
+// The floating bottom bar: Map, Who needs help, the raised round Watch button,
 // Find care and About. Every slot has an icon and a word, and is 48 dp or more.
 import 'package:flutter/material.dart';
 
