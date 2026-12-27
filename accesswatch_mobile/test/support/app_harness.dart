@@ -83,5 +83,5 @@ Future<void> goBack(WidgetTester tester) async {
   await tester.pumpAndSettle();
 }
 
-/// The published ranking, as Help first shows it with default weights.
+/// The published ranking, as Who needs help shows it with default weights.
 List<RankedMission> rankMissionsForTest(AppBundle bundle) => rankMissions(bundle.missions, const PriorityWeights());

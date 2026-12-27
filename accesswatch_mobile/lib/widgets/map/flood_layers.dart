@@ -61,7 +61,8 @@ class _DepthZonesLayerState extends ConsumerState<DepthZonesLayer> {
   }
 }
 
-/// Our flood map. It sits above the depth zones, so it stays faint with a clear edge.
+/// Our flood map. It sits above the depth zones, so it stays see-through. No
+/// outline: the 20 m pixel edges would only add noise.
 class FloodLayer extends ConsumerWidget {
   const FloodLayer({super.key});
 
@@ -75,9 +76,7 @@ class FloodLayer extends ConsumerWidget {
           for (final polygon in area.polygons)
             mapPolygon<Object>(
               polygon,
-              AppColors.floodFill.withValues(alpha: opacity),
-              border: AppColors.flood,
-              width: 1,
+              AppColors.flood.withValues(alpha: opacity),
             ),
       ],
     );

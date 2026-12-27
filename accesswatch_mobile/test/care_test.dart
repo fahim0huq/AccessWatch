@@ -144,7 +144,7 @@ void main() {
       expect(bundle.services, contains(sample));
       final depot = bundle.services.firstWhere((s) => s.type == ServiceType.aidDepot);
       expect(const Distance()(sample.point, depot.point), greaterThan(1000));
-      await tester.tap(find.text(en.trySampleSpot));
+      await tester.tap(find.text(en.trySampleSpot(containerOf(tester).read(sampleSpotProvider)!.name)));
       await tester.pumpAndSettle();
       final state = containerOf(tester).read(locationControllerProvider);
       expect((state.isSample, state.isTestPosition), (true, false));
@@ -159,7 +159,7 @@ void main() {
       final body = location.substring(location.indexOf('void setSamplePosition'), location.indexOf('void _sync'));
       expect(body, isNot(contains('kDebugMode')));
       final screen = File('lib/screens/care_screen.dart').readAsStringSync();
-      final button = screen.substring(screen.indexOf('if (sample != null)'), screen.indexOf('l.trySampleSpot'));
+      final button = screen.substring(screen.indexOf('if (sample != null)'), screen.indexOf('l.trySampleSpot('));
       expect(button, isNot(contains('kDebugMode')));
       // The debug-only long press is still debug-only.
       expect(location, contains('if (!kDebugMode) return;'));
@@ -169,7 +169,7 @@ void main() {
       final gps = FakeGps(permitted: true);
       await pumpApp(tester, bundle, overrides: [locationSourceProvider.overrideWithValue(gps)]);
       await openTab(tester, en.tabFindCare);
-      await tester.tap(find.text(en.trySampleSpot));
+      await tester.tap(find.text(en.trySampleSpot(containerOf(tester).read(sampleSpotProvider)!.name)));
       await tester.pumpAndSettle();
       expect(find.text(en.sampleNotice), findsOneWidget);
       await tester.tap(find.text(en.useMyLocation));

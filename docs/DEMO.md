@@ -3,21 +3,19 @@
 AccessWatch shows who the January 2026 flood in Gaza Province, Mozambique, cut off from
 clinics, markets and shelters, and how a team could reach them. It is made for volunteers and
 community helpers: one floating bar (Map, Who needs help, Watch, Find care, About), plain words, big
-buttons, and every technical detail one tap deeper. Everything runs on the phone from a data bundle built from the analysis notebook, so it
-also works offline.
+buttons, and every technical detail one tap deeper. Everything runs in the browser from a data bundle built from the analysis notebook.
 
-Figures below are from the current bundle (`accesswatch_mobile/assets/bundle/`, notebook build
-accuracy-v6). The app reads them from the bundle at run time; if the notebook is re-run, the app
+Figures below are from the current bundle (`accesswatch_mobile/assets/bundle/`). The app reads them from the bundle at run time; if the notebook is re-run, the app
 changes with it and these figures should be re-read from the screens.
 
 ## Before you start
 
-- Install the APK (`accesswatch_mobile/build/app/outputs/flutter-apk/app-release.apk`), or run
-  `flutter run -d chrome` from `accesswatch_mobile/`.
+- Run `flutter run -d chrome` from `accesswatch_mobile/`.
 - Tap "I understand" on the first screen once. A five-step tour follows (the summary card, the
   layer chips, Who needs help, the Watching pill, Find care); walk through it or tap Skip. It is
   shown only once; About > "Take the tour again" replays it, which is a good opening on stage.
-- A network connection is needed only for the map background. Everything else works offline.
+- The page needs a network connection to load and for the map background. The flood data comes
+  with the page.
 - Find care has a "Try a sample spot in Chókwè" button that works in every build, so you do not
   need GPS on stage. It always says "Sample location, not your position".
 
@@ -31,7 +29,8 @@ Areas are on; tap a chip to add routes, clinics, markets or shelters." Tap Route
 Tap the round Layers button: a half-height sheet of big tiles over the map, with the more
 technical layers (water depth, flooded roads, all roads, the EMS comparison, the physics-only map)
 and a Reset. Close it. Tap the full-screen button (top right): the pill, the card and the bar go
-away; zoom, Fit to the flood area and the scale bar appear. Tap the area 1 pill: a small card with
+away; the exit button, a legend, the chips, Layers, Routes, My location, Fit to the flood area,
+zoom and the scale bar are on the map. Tap the area 1 pill: a small card with
 its name, people and "Needs a boat". Tap the exit button (top left): same view, same layers.
 
 **0:40 Watch an area (40 s).** Tap the round Watch button in the middle of the bar. "Here you pick
@@ -52,8 +51,8 @@ water is, written by the app in English or Portuguese, and you see it before it 
 needs a boat: about 0.56 km by water, on a 5.62 km route." Point at the water card: "Along the
 safest route, water about 0.7 m deep on average, up to about 1.6 m. That is an estimate from a
 30 m terrain model, a guide and not a measurement." Point at the lost services and "Check 5
-bridges first", then tap "Check on the ground first": "A checklist for the team; ticks stay on the
-phone."
+bridges first", then tap "Check on the ground first": "A checklist for the team; ticks stay on this
+device."
 
 **2:35 Find care (25 s).** "Someone asks: where can I get care?" Tap Find care, then "Try a sample
 spot in Chókwè". "It names the nearest clinic and says, for a car, a high-clearance truck and
@@ -120,16 +119,14 @@ danger, call your local emergency number."
    flutter test
    ```
 
-5. Build the APK. Run `flutter clean` first whenever a package was added, or the build can miss
-   a plugin.
+5. Build the web version. The files to publish are in `accesswatch_mobile/build/web/`.
 
    ```bash
-   flutter clean
+   flutter build web --release
    ```
 
-   ```bash
-   flutter build apk --release
-   ```
+   On GitHub, `.github/workflows/web.yml` does this for every change on `main` and publishes the
+   result to GitHub Pages.
 
 The field dictionary for every output and bundle file is `docs/SCHEMA.md`. If the notebook adds a
 new quality flag, the builder stops and names it: add it to `KNOWN_FLAGS` in

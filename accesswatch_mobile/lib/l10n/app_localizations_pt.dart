@@ -24,9 +24,6 @@ class AppLocalizationsPt extends AppLocalizations {
   String get retry => 'Tentar novamente';
 
   @override
-  String get eventMozambique2026 => 'Cheia em Moçambique, janeiro de 2026';
-
-  @override
   String floodAreaKm2(String area) {
     return '$area km²';
   }
@@ -446,6 +443,14 @@ class AppLocalizationsPt extends AppLocalizations {
   @override
   String get routesIllustrative =>
       'As distâncias e os tempos são estimativas e a rota parte do depósito selecionado automaticamente.';
+
+  @override
+  String get routesIllustrativeAssumed =>
+      'As distâncias e os tempos são estimativas e a rota parte do depósito de ajuda presumido.';
+
+  @override
+  String get routesIllustrativePlain =>
+      'As distâncias e os tempos são estimativas.';
 
   @override
   String get sheetServiceType => 'Tipo';
@@ -895,6 +900,20 @@ class AppLocalizationsPt extends AppLocalizations {
   }
 
   @override
+  String sourceEmsName(String activation) {
+    return 'Serviço de Gestão de Emergências Copernicus, $activation';
+  }
+
+  @override
+  String get sourceEmsUse =>
+      'O mapa oficial da inundação. Usado para calibrar o nosso mapa e mostrado na Comparação e na camada EMS.';
+
+  @override
+  String sourceEmsCredit(String year, String activation) {
+    return 'Crédito: Copernicus Emergency Management Service (© $year União Europeia), $activation';
+  }
+
+  @override
   String sourceLicence(String licence) {
     return 'Licença: $licence';
   }
@@ -957,7 +976,7 @@ class AppLocalizationsPt extends AppLocalizations {
 
   @override
   String get mapSemanticsLabel =>
-      'Mapa da inundação. As mesmas áreas estão listadas no separador Ajudar primeiro.';
+      'Mapa da inundação. As mesmas áreas estão listadas no separador Quem precisa de ajuda.';
 
   @override
   String alreadyAtClinic(String clinic) {
@@ -1187,7 +1206,9 @@ class AppLocalizationsPt extends AppLocalizations {
       'A clínica mais próxima a que consegue chegar, e como';
 
   @override
-  String get trySampleSpot => 'Experimentar um local de exemplo em Chókwè';
+  String trySampleSpot(String place) {
+    return 'Experimentar um local de exemplo: $place';
+  }
 
   @override
   String get sampleNotice => 'Local de exemplo, não a sua posição';
@@ -1654,7 +1675,12 @@ class AppLocalizationsPt extends AppLocalizations {
 
   @override
   String get liveEventsEmpty =>
-      'Ainda não há eventos em direto ligados. Quando houver dados de satélite em direto, as cheias atuais e as inundações causadas por ciclones aparecerão aqui. Por agora só a cheia de janeiro de 2026 em Moçambique tem dados.';
+      'Ainda não há eventos em direto ligados. Quando houver dados de satélite em direto, as cheias atuais e as inundações causadas por ciclones aparecerão aqui.';
+
+  @override
+  String liveEventsOnly(String event, String month) {
+    return 'Por agora só um evento tem dados: $event, $month.';
+  }
 
   @override
   String get selectHint =>
@@ -1732,6 +1758,31 @@ class AppLocalizationsPt extends AppLocalizations {
   String tourStepOf(String n, String total) {
     return 'PASSO $n DE $total';
   }
+
+  @override
+  String get allAreas => 'Todas as áreas';
+
+  @override
+  String filterVehicleShort(String count) {
+    return 'Veículo $count';
+  }
+
+  @override
+  String get legendRadarArea => 'Área coberta pelo mapa de radar';
+
+  @override
+  String routeByWater(String km) {
+    return '$km km por água';
+  }
+
+  @override
+  String depthShort(String mean, String max) {
+    return 'Cerca de $mean m de profundidade em média, até cerca de $max m';
+  }
+
+  @override
+  String get tourListBody =>
+      'Esta lista mostra as áreas isoladas ou de difícil acesso, da mais urgente para a menos urgente. Clique numa para a ver no mapa.';
 
   @override
   String get tourMapTitle => 'Comece aqui';

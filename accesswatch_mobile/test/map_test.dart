@@ -131,7 +131,7 @@ void main() {
       // ignore: avoid_print
       print('zoom ${camera.zoom.toStringAsFixed(3)}, map size $size, map top-left $mapTopLeft');
       // ignore: avoid_print
-      print('pocket  lat        lon        | Mercator formula x,y | map library x,y | drawn label x,y');
+      print('pocket  lat        lon        | Mercator formula x,y | map library x,y | drawn pin tip x,y');
       var checked = 0;
       // Pills that would cover a higher-ranked one wait for zoom, so check every one drawn.
       for (final pocket in bundle.pockets) {
@@ -140,7 +140,8 @@ void main() {
         if (label.evaluate().isEmpty) continue;
         final fromFormula = mercatorPixel(pocket.point, camera.zoom) - centre + size.center(Offset.zero);
         final fromLibrary = camera.latLngToScreenOffset(pocket.point);
-        final drawn = tester.getCenter(label) - mapTopLeft;
+        // The tip of the pin is the point, as on any web map.
+        final drawn = tester.getBottomLeft(label) + Offset(tester.getSize(label).width / 2, 0) - mapTopLeft;
         // ignore: avoid_print
         print('$id     ${pocket.point.latitude.toStringAsFixed(5)}  ${pocket.point.longitude.toStringAsFixed(5)} | '
             '${fromFormula.dx.toStringAsFixed(1)},${fromFormula.dy.toStringAsFixed(1)} | '
@@ -323,7 +324,7 @@ void main() {
       }
     });
 
-    testWidgets('the big button opens Help first; the line opens About', (tester) async {
+    testWidgets('the big button opens Who needs help; the line opens About', (tester) async {
       await openMap(tester);
       await tester.tap(find.text(en.seeWhoNeedsHelp));
       await tester.pumpAndSettle();
@@ -371,7 +372,7 @@ void main() {
       await tester.tapAt(tester.getTopLeft(find.byType(FlutterMap)) + clear);
       await tester.pumpAndSettle();
       expect(find.textContaining(RegExp('${en.routeSafestLabel}|${en.routeShortestLabel}')), findsWidgets);
-      expect(find.text(en.routesIllustrative), findsOneWidget);
+      expect(find.text(en.routesIllustrativeAssumed), findsOneWidget);
     });
 
     testWidgets('a tap on a service opens its sheet, and clinics show their status', (tester) async {

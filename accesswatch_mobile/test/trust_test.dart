@@ -59,7 +59,7 @@ void main() {
       expect(find.text(en.plainDepotAssumed), findsOneWidget);
       await tester.tap(find.byKey(const ValueKey('nav-map')));
       await tester.pumpAndSettle();
-      // The Map and Help first leave the warnings to About.
+      // The Map and Who needs help leave the warnings to About.
       expect(find.text(en.plainDepotAssumed), findsNothing, reason: 'Map');
       await tester.tap(find.text(en.tabHelpFirst).last);
       await tester.pumpAndSettle();
@@ -161,7 +161,13 @@ void main() {
       await scrollTo(tester, find.text(en.notAffiliated));
       final links = bundle.quality.dataSources
           .fold<int>(0, (n, s) => n + (s.url != null ? 1 : 0) + (s.docs != null ? 1 : 0) + (s.doi != null ? 1 : 0));
-      expect(find.byIcon(Icons.open_in_new_rounded), findsNWidgets(links));
+      // One more: the Copernicus EMS activation that calibrated the flood map.
+      final q = bundle.quality;
+      expect(q.emsUrl, 'https://mapping.emergency.copernicus.eu/activations/${q.emsActivation}/');
+      expect(find.byIcon(Icons.open_in_new_rounded), findsNWidgets(links + 1));
+      expect(find.text(en.sourceEmsName(q.emsActivation)), findsOneWidget);
+      expect(find.text(en.sourceEmsUse), findsOneWidget);
+      expect(find.textContaining('OPERA'), findsNothing);
       final worldPop = bundle.quality.dataSources.firstWhere((s) => s.name.startsWith('WorldPop'));
       expect(worldPop.url, isNull);
       expect(find.widgetWithText(TextButton, en.sourceDoi(worldPop.doi!)), findsOneWidget);

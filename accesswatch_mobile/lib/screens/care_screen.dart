@@ -6,6 +6,7 @@ import '../l10n/app_localizations.dart';
 import '../state/care_state.dart';
 import '../state/location.dart';
 import '../theme/app_theme.dart';
+import '../utils/labels.dart';
 import '../widgets/care/care_result.dart';
 import '../widgets/care/clinic_list.dart';
 import '../widgets/location_prompt.dart';
@@ -61,7 +62,7 @@ class _CareScreenState extends ConsumerState<CareScreen> with ShowsLocation {
                     const SizedBox(height: 12),
                     BigButton.secondary(
                       icon: Icons.place_rounded,
-                      label: l.trySampleSpot,
+                      label: l.trySampleSpot(l.serviceName(sample)),
                       onPressed: () => ref.read(locationControllerProvider.notifier).setSamplePosition(sample.point),
                     ),
                   ],

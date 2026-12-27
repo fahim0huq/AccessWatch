@@ -3,6 +3,7 @@
 import 'package:flutter/material.dart';
 
 import '../../theme/app_theme.dart';
+import '../wide/wide.dart';
 
 /// The page gradient behind a screen whose Scaffold is transparent.
 class GradientPage extends StatelessWidget {
@@ -11,8 +12,10 @@ class GradientPage extends StatelessWidget {
   const GradientPage({super.key, required this.child});
 
   @override
-  Widget build(BuildContext context) =>
-      DecoratedBox(decoration: const BoxDecoration(gradient: AppGradients.page), child: child);
+  Widget build(BuildContext context) => isWide(context)
+      // The side panel is plain white.
+      ? ColoredBox(color: AppColors.surface, child: child)
+      : DecoratedBox(decoration: const BoxDecoration(gradient: AppGradients.page), child: child);
 }
 
 /// Text and icons on a hero card.

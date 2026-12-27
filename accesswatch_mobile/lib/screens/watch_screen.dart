@@ -1,14 +1,13 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:go_router/go_router.dart';
 
 import '../data/models/watch_event.dart';
 import '../l10n/app_localizations.dart';
-import '../router.dart';
 import '../state/watch_state.dart';
 import '../theme/app_theme.dart';
 import '../widgets/ui/kit.dart';
 import '../widgets/watch/watch_cards.dart';
+import '../widgets/wide/wide.dart';
 
 /// Watch an area: the events that have satellite data, picking an area on the
 /// map, and the (empty) list of live events. No network calls.
@@ -81,7 +80,7 @@ class _WatchScreenState extends ConsumerState<WatchScreen> {
                     onPressed: () {
                       ref.read(watchSelectionProvider.notifier).state = null;
                       ref.read(mapSelectingProvider.notifier).state = true;
-                      context.go(AppRoutes.map);
+                      showMap(context);
                     },
                   ),
                   const SizedBox(height: 12),

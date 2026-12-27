@@ -2,17 +2,16 @@
 // empty live list.
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:go_router/go_router.dart';
 
 import '../../data/models/watch_event.dart';
 import '../../l10n/app_localizations.dart';
-import '../../router.dart';
 import '../../state/providers.dart';
 import '../../state/watch_state.dart';
 import '../../theme/app_theme.dart';
 import '../../utils/labels.dart';
 import '../ui/kit.dart';
 import '../ui/look.dart';
+import '../wide/wide.dart';
 
 String eventKindWords(AppLocalizations l, EventKind kind) => switch (kind) {
   EventKind.flood => l.watchKindFlood,
@@ -75,7 +74,7 @@ class KindSwitch extends StatelessWidget {
 /// Watch [event] and show it on the Map.
 void goWatch(BuildContext context, WidgetRef ref, WatchEvent event) {
   watchEvent(ref, event);
-  context.go(AppRoutes.map);
+  showMap(context);
 }
 
 /// An event with satellite data: name, kind, scene dates, and Watch this area.
@@ -182,12 +181,18 @@ class SelectionResultCard extends ConsumerWidget {
 }
 
 /// No live feed is connected: say so plainly.
-class LiveEventsEmpty extends StatelessWidget {
+class LiveEventsEmpty extends ConsumerWidget {
   const LiveEventsEmpty({super.key});
 
   @override
-  Widget build(BuildContext context) {
+  Widget build(BuildContext context, WidgetRef ref) {
     final l = AppLocalizations.of(context)!;
+    final event = ref.watch(availableEventsProvider).firstOrNull;
+    final month = Fmt.of(context).monthYear(ref.watch(loadedBundleProvider).manifest.dates.nisarAfter);
+    final words = [
+      l.liveEventsEmpty,
+      if (event != null) l.liveEventsOnly(event.name(Localizations.localeOf(context).languageCode), month),
+    ].join(' ');
     return AppCard(
       key: const ValueKey('live-events-empty'),
       child: Row(
@@ -195,7 +200,7 @@ class LiveEventsEmpty extends StatelessWidget {
         children: [
           const IconTile(icon: Icons.cloud_off_rounded, tone: Tone.neutral),
           const SizedBox(width: 14),
-          Expanded(child: Text(l.liveEventsEmpty, style: Theme.of(context).textTheme.bodyMedium)),
+          Expanded(child: Text(words, style: Theme.of(context).textTheme.bodyMedium)),
         ],
       ),
     );

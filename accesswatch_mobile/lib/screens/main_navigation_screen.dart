@@ -12,6 +12,8 @@ import '../state/watch_state.dart';
 import '../widgets/data_status.dart';
 import '../widgets/tour/tour_overlay.dart';
 import '../widgets/ui/floating_nav_bar.dart';
+import '../widgets/wide/wide.dart';
+import '../widgets/wide/wide_shell.dart';
 
 /// Shows [child] only once the data has loaded, so no screen ever has to
 /// handle a missing bundle.
@@ -40,11 +42,14 @@ class BundleGate extends ConsumerWidget {
   }
 }
 
-/// The five slots of the floating bar: Map, Help first, Watch, Find care, About.
+/// The five slots of the floating bar: Map, Who needs help, Watch, Find care, About.
 class MainNavigationScreen extends ConsumerWidget {
   final StatefulNavigationShell shell;
 
-  const MainNavigationScreen({super.key, required this.shell});
+  /// The area whose page is open, or null.
+  final String? areaId;
+
+  const MainNavigationScreen({super.key, required this.shell, this.areaId});
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
@@ -54,6 +59,28 @@ class MainNavigationScreen extends ConsumerWidget {
     // The tour starts once, the first time the Map shows after the safety screen.
     if (shell.currentIndex == NavSlot.map.index) {
       WidgetsBinding.instance.addPostFrameCallback((_) => ref.read(tourProvider.notifier).maybeAutoStart());
+    }
+    if (isWide(context)) {
+      return BundleGate(
+        child: Stack(
+          children: [
+            Column(
+              children: [
+                const OfflineBanner(),
+                Expanded(
+                  child: WideShell(
+                    panel: shell,
+                    areaId: areaId,
+                    current: NavSlot.values[shell.currentIndex],
+                    onSelect: (slot) => shell.goBranch(slot.index, initialLocation: true),
+                  ),
+                ),
+              ],
+            ),
+            const Positioned.fill(child: TourOverlay()),
+          ],
+        ),
+      );
     }
     return BundleGate(
       child: Stack(

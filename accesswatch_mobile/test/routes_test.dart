@@ -1,10 +1,13 @@
 // Every route separately: one alone, all, none, highlight, and from an area.
 import 'package:accesswatch_mobile/data/bundle_repository.dart';
+import 'package:accesswatch_mobile/data/models/enums.dart';
 import 'package:accesswatch_mobile/data/models/route_line.dart';
 import 'package:accesswatch_mobile/l10n/app_localizations.dart';
 import 'package:accesswatch_mobile/l10n/app_localizations_en.dart';
 import 'package:accesswatch_mobile/l10n/app_localizations_pt.dart';
 import 'package:accesswatch_mobile/state/route_view.dart';
+import 'package:accesswatch_mobile/theme/app_theme.dart';
+import 'package:accesswatch_mobile/utils/labels.dart';
 import 'package:accesswatch_mobile/widgets/help/area_card.dart';
 import 'package:accesswatch_mobile/widgets/map/feature_layers.dart';
 import 'package:accesswatch_mobile/widgets/map/routes_panel.dart';
@@ -103,8 +106,8 @@ void main() {
     await tester.pumpAndSettle();
     final container = ProviderScope.containerOf(tester.element(find.byType(FlutterMap)));
     expect(sameRoute(container.read(highlightedRouteProvider), p03), isTrue);
-    expect(drawn(tester).where((p) => p.borderStrokeWidth > 0).single.hitValue, p03);
-    expect(find.text(en.routesIllustrative), findsOneWidget);
+    expect(drawn(tester).where((p) => p.borderColor == AppColors.ink).single.hitValue, p03);
+    expect(find.text(en.routesIllustrativeAssumed), findsOneWidget);
   });
 
   testWidgets('Show on map from an area opens the panel on that area', (tester) async {
@@ -140,4 +143,12 @@ void main() {
       expect(tester.takeException(), isNull);
     });
   }
+
+  test('the route note follows the depot flags, in both languages', () {
+    for (final AppLocalizations l in [en, AppLocalizationsPt()]) {
+      expect(l.routesNote({QualityFlag.depotAutoSelected}), l.routesIllustrative);
+      expect(l.routesNote({QualityFlag.depotAssumed}), l.routesIllustrativeAssumed);
+      expect(l.routesNote({}), l.routesIllustrativePlain);
+    }
+  });
 }

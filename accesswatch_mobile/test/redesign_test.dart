@@ -57,7 +57,7 @@ void main() {
     await tester.pumpAndSettle();
   }
 
-  testWidgets('five slots in the floating bar: Map, Help first, Watch, Find care, About', (tester) async {
+  testWidgets('five slots in the floating bar: Map, Who needs help, Watch, Find care, About', (tester) async {
     final semantics = tester.ensureSemantics();
     await pumpApp(tester, bundle);
     for (final (key, word) in [
@@ -161,7 +161,7 @@ void main() {
         ok('help first');
         await tab(tester, l.tabFindCare);
         ok('find care');
-        await tester.tap(find.text(l.trySampleSpot));
+        await tester.tap(find.byIcon(Icons.place_rounded));
         await tester.pumpAndSettle();
         ok('find care with the sample spot');
         await tab(tester, l.tabMap);
@@ -183,7 +183,7 @@ void main() {
     testWidgets('the sample spot car route shows distance only, with the reason', (tester) async {
       await pumpApp(tester, bundle);
       await tab(tester, en.tabFindCare);
-      await tester.tap(find.text(en.trySampleSpot));
+      await tester.tap(find.byIcon(Icons.place_rounded));
       await tester.pumpAndSettle();
       final container = ProviderScope.containerOf(tester.element(find.byType(Navigator).first));
       final car = container.read(careRoutesProvider).value!.forMode(CareMode.car, null)!.route;

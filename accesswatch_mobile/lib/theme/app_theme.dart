@@ -7,17 +7,17 @@ export 'tokens.dart';
 /// One light Material 3 theme in Inter: big type, 48 dp targets, 56 dp buttons.
 class AppTheme {
   static const _text = TextTheme(
-    headlineMedium: TextStyle(fontSize: 28, fontWeight: FontWeight.w700, color: AppColors.ink, height: 1.2),
-    headlineSmall: TextStyle(fontSize: 24, fontWeight: FontWeight.w700, color: AppColors.ink, height: 1.25),
-    titleLarge: TextStyle(fontSize: 20, fontWeight: FontWeight.w700, color: AppColors.ink, height: 1.3),
-    titleMedium: TextStyle(fontSize: 18, fontWeight: FontWeight.w700, color: AppColors.ink, height: 1.3),
-    titleSmall: TextStyle(fontSize: 16, fontWeight: FontWeight.w700, color: AppColors.ink, height: 1.3),
-    bodyLarge: TextStyle(fontSize: 16, color: AppColors.ink, height: 1.45),
-    bodyMedium: TextStyle(fontSize: 16, color: AppColors.ink, height: 1.45),
-    bodySmall: TextStyle(fontSize: 14, color: AppColors.inkSecondary, height: 1.4),
-    labelLarge: TextStyle(fontSize: 16, fontWeight: FontWeight.w700, height: 1.2),
-    labelMedium: TextStyle(fontSize: 14, fontWeight: FontWeight.w500, height: 1.2),
-    labelSmall: TextStyle(fontSize: 12, fontWeight: FontWeight.w500, height: 1.2),
+    headlineMedium: TextStyle(fontFamily: AppFonts.family, fontSize: 28, fontWeight: FontWeight.w700, color: AppColors.ink, height: 1.2),
+    headlineSmall: TextStyle(fontFamily: AppFonts.family, fontSize: 24, fontWeight: FontWeight.w700, color: AppColors.ink, height: 1.25),
+    titleLarge: TextStyle(fontFamily: AppFonts.family, fontSize: 20, fontWeight: FontWeight.w700, color: AppColors.ink, height: 1.3),
+    titleMedium: TextStyle(fontFamily: AppFonts.family, fontSize: 18, fontWeight: FontWeight.w700, color: AppColors.ink, height: 1.3),
+    titleSmall: TextStyle(fontFamily: AppFonts.family, fontSize: 16, fontWeight: FontWeight.w700, color: AppColors.ink, height: 1.3),
+    bodyLarge: TextStyle(fontFamily: AppFonts.family, fontSize: 16, color: AppColors.ink, height: 1.45),
+    bodyMedium: TextStyle(fontFamily: AppFonts.family, fontSize: 16, color: AppColors.ink, height: 1.45),
+    bodySmall: TextStyle(fontFamily: AppFonts.family, fontSize: 14, color: AppColors.inkSecondary, height: 1.4),
+    labelLarge: TextStyle(fontFamily: AppFonts.family, fontSize: 16, fontWeight: FontWeight.w700, height: 1.2),
+    labelMedium: TextStyle(fontFamily: AppFonts.family, fontSize: 14, fontWeight: FontWeight.w500, height: 1.2),
+    labelSmall: TextStyle(fontFamily: AppFonts.family, fontSize: 12, fontWeight: FontWeight.w500, height: 1.2),
   );
 
   static ThemeData get light {

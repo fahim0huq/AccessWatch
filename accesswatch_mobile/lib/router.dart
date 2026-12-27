@@ -11,6 +11,9 @@ import 'screens/help_first_screen.dart';
 import 'screens/watch_screen.dart';
 import 'screens/welcome_screen.dart';
 import 'widgets/ui/look.dart';
+import 'widgets/wide/wide.dart';
+import 'widgets/wide/wide_area_list.dart';
+import 'widgets/wide/wide_area_panel.dart';
 
 class AppRoutes {
   static const map = '/map';
@@ -27,6 +30,13 @@ class AppRoutes {
   static const aboutAdvanced = '/about/advanced';
 
   static String area(String pocketId) => '$help/$pocketId';
+
+  /// The area whose page (or a page under it) [uri] opens, or null.
+  static String? areaIn(Uri uri) {
+    final parts = uri.pathSegments;
+    return parts.length > 1 && '/${parts.first}' == help ? parts[1] : null;
+  }
+
   static String areaChecks(String pocketId) => '$help/$pocketId/checks';
   static String areaSure(String pocketId) => '$help/$pocketId/sure';
 }
@@ -42,20 +52,35 @@ GoRouter createRouter({required bool Function() safetyAccepted}) => GoRouter(
       builder: (context, state) => const GradientPage(child: WelcomeScreen()),
     ),
     StatefulShellRoute.indexedStack(
-      builder: (context, state, shell) => MainNavigationScreen(shell: shell),
+      builder: (context, state, shell) => MainNavigationScreen(shell: shell, areaId: AppRoutes.areaIn(state.uri)),
       branches: [
         StatefulShellBranch(
-          routes: [GoRoute(path: AppRoutes.map, builder: (context, state) => const MapScreen())],
+          routes: [
+            GoRoute(
+              path: AppRoutes.map,
+              builder: (context, state) =>
+                  const AdaptivePage(wide: WideAreaList(tourTarget: true), narrow: MapScreen()),
+            ),
+          ],
         ),
         StatefulShellBranch(
           routes: [
             GoRoute(
               path: AppRoutes.help,
-              builder: (context, state) => const GradientPage(child: HelpFirstScreen()),
+              builder: (context, state) => const AdaptivePage(
+                wide: WideAreaList(),
+                narrow: GradientPage(child: HelpFirstScreen()),
+              ),
               routes: [
                 GoRoute(
                   path: ':id',
-                  builder: (context, state) => GradientPage(child: AreaScreen(pocketId: state.pathParameters['id']!)),
+                  builder: (context, state) {
+                    final id = state.pathParameters['id']!;
+                    return AdaptivePage(
+                      wide: WideAreaPanel(pocketId: id),
+                      narrow: GradientPage(child: AreaScreen(pocketId: id)),
+                    );
+                  },
                   routes: [
                     GoRoute(
                       path: 'checks',

@@ -67,6 +67,7 @@ flutter:
   assets:
     - assets/bundle/
     - assets/events.json
+    - assets/app_icon.png
 
   # Bundled, so the app looks the same offline. Licence: assets/fonts/OFL.txt.
   fonts:

@@ -77,7 +77,9 @@ class FullScreenControls extends ConsumerWidget {
                   onPressed: () => setMapFullScreen(ref, false),
                 ),
                 const SizedBox(width: 8),
-                const Flexible(child: Padding(padding: EdgeInsets.only(top: 8), child: MapLegendPill())),
+                const Flexible(
+                  child: Padding(padding: EdgeInsets.only(top: 8), child: MapLegendPill()),
+                ),
               ],
             ),
           ),
@@ -111,50 +113,53 @@ class FullScreenAreaCard extends ConsumerWidget {
     final all = ref.watch(rankedMissionsProvider);
     final ranked = all.firstWhere((r) => r.mission.pocketId == id);
     final m = ranked.mission;
-    return ConstrainedBox(
-      constraints: BoxConstraints(maxHeight: MediaQuery.sizeOf(context).height * 0.4),
-      child: AppCard(
-        key: const ValueKey('full-screen-area-card'),
-        margin: const EdgeInsets.fromLTRB(12, 0, 12, 12),
-        padding: const EdgeInsets.fromLTRB(14, 10, 4, 12),
-        child: SingleChildScrollView(
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              Row(
-                children: [
-                  RankCircle(rank: ranked.rank, tone: modeTone(m.accessMode), size: 36),
-                  const SizedBox(width: 10),
-                  Expanded(child: Text(l.areaName(ranked, all), style: text.titleMedium)),
-                  IconButton(
-                    tooltip: l.close,
-                    icon: const Icon(Icons.close_rounded),
-                    onPressed: () => ref.read(fullScreenAreaProvider.notifier).state = null,
-                  ),
-                ],
-              ),
-              Text(l.populationEstimate(Fmt.of(context).count(m.population)), style: text.bodyMedium),
-              const SizedBox(height: 8),
-              Padding(
-                padding: const EdgeInsets.only(right: 10),
-                child: Wrap(
-                  spacing: 8,
-                  runSpacing: 8,
-                  crossAxisAlignment: WrapCrossAlignment.center,
+    return Center(
+      heightFactor: 1,
+      child: ConstrainedBox(
+        constraints: BoxConstraints(maxWidth: 560, maxHeight: MediaQuery.sizeOf(context).height * 0.4),
+        child: AppCard(
+          key: const ValueKey('full-screen-area-card'),
+          margin: const EdgeInsets.fromLTRB(12, 0, 12, 12),
+          padding: const EdgeInsets.fromLTRB(14, 10, 4, 12),
+          child: SingleChildScrollView(
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Row(
                   children: [
-                    ModeChip(mode: m.accessMode),
-                    FilledButton.icon(
-                      onPressed: () {
-                        setMapFullScreen(ref, false);
-                        context.go(AppRoutes.area(m.pocketId));
-                      },
-                      icon: const Icon(Icons.arrow_forward_rounded),
-                      label: Text(l.openArea),
+                    RankCircle(rank: ranked.rank, tone: modeTone(m.accessMode), size: 36),
+                    const SizedBox(width: 10),
+                    Expanded(child: Text(l.areaName(ranked, all), style: text.titleMedium)),
+                    IconButton(
+                      tooltip: l.close,
+                      icon: const Icon(Icons.close_rounded),
+                      onPressed: () => ref.read(fullScreenAreaProvider.notifier).state = null,
                     ),
                   ],
                 ),
-              ),
-            ],
+                Text(l.populationEstimate(Fmt.of(context).count(m.population)), style: text.bodyMedium),
+                const SizedBox(height: 8),
+                Padding(
+                  padding: const EdgeInsets.only(right: 10),
+                  child: Wrap(
+                    spacing: 8,
+                    runSpacing: 8,
+                    crossAxisAlignment: WrapCrossAlignment.center,
+                    children: [
+                      ModeChip(mode: m.accessMode),
+                      FilledButton.icon(
+                        onPressed: () {
+                          setMapFullScreen(ref, false);
+                          context.go(AppRoutes.area(m.pocketId));
+                        },
+                        icon: const Icon(Icons.arrow_forward_rounded),
+                        label: Text(l.openArea),
+                      ),
+                    ],
+                  ),
+                ),
+              ],
+            ),
           ),
         ),
       ),

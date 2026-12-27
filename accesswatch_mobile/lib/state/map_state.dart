@@ -30,12 +30,12 @@ const depthZonesMinZoom = 13.5;
 
 const _startOpacity = {
   MapLayer.depthZones: 0.7,
-  MapLayer.flood: 0.55,
+  MapLayer.flood: 0.42,
   MapLayer.floodBaseline: 0.45,
   MapLayer.floodEms: 0.45,
   MapLayer.allRoads: 0.9,
   MapLayer.floodedRoads: 1.0,
-  MapLayer.pockets: 0.4,
+  MapLayer.pockets: 0.32,
   MapLayer.routes: 1.0,
   MapLayer.compare: 0.85,
 };

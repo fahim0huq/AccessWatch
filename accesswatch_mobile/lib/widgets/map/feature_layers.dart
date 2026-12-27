@@ -1,22 +1,19 @@
-// Pockets, routes, services and my location. These are the layers people tap.
+// Routes and services. With the areas, these are the layers people tap.
 import 'package:flutter/material.dart';
 import 'package:flutter_map/flutter_map.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../data/models/enums.dart';
-import '../../data/models/pocket.dart';
 import '../../data/models/route_line.dart';
 import '../../data/models/service_point.dart';
 import '../../l10n/app_localizations.dart';
 import '../../state/map_state.dart';
-import '../../state/mission_state.dart';
 import '../../state/providers.dart';
 import '../../state/route_view.dart';
 import '../../theme/app_theme.dart';
 import '../../utils/labels.dart';
-import '../ui/mode_look.dart';
-import 'flood_layers.dart' show mapPolygon;
 
+export 'area_layers.dart';
 export 'my_location_layer.dart';
 
 /// Smallest tap area for anything on the map (Material and Android guidance).
@@ -32,131 +29,7 @@ IconData serviceIcon(ServiceType type) => switch (type) {
   ServiceType.aidDepot => Icons.warehouse_rounded,
 };
 
-class PocketAreasLayer extends ConsumerStatefulWidget {
-  final ValueChanged<Pocket> onTap;
-
-  const PocketAreasLayer({super.key, required this.onTap});
-
-  @override
-  ConsumerState<PocketAreasLayer> createState() => _PocketAreasLayerState();
-}
-
-class _PocketAreasLayerState extends ConsumerState<PocketAreasLayer> {
-  final LayerHitNotifier<Pocket> _hit = ValueNotifier(null);
-
-  @override
-  void dispose() {
-    _hit.dispose();
-    super.dispose();
-  }
-
-  @override
-  Widget build(BuildContext context) {
-    final opacity = ref.watch(mapOpacityProvider)[MapLayer.pockets]!;
-    final selected = ref.watch(selectedPocketIdProvider);
-    final pockets = ref.watch(loadedBundleProvider).pockets;
-    return GestureDetector(
-      excludeFromSemantics: true,
-      onTap: () {
-        final hits = _hit.value?.hitValues;
-        if (hits != null && hits.isNotEmpty) widget.onTap(hits.first);
-      },
-      child: PolygonLayer<Pocket>(
-        hitNotifier: _hit,
-        polygons: [
-          for (final pocket in pockets)
-            for (final polygon in pocket.polygons)
-              mapPolygon<Pocket>(
-                polygon,
-                modeMapColor(pocket.accessMode).withValues(alpha: opacity),
-                border: pocket.id == selected ? AppColors.ink : modeMapColor(pocket.accessMode),
-                width: pocket.id == selected ? 3 : 2,
-                hit: pocket,
-              ),
-        ],
-      ),
-    );
-  }
-}
-
-/// Area pills: the mode icon and the area's place in Help first. The words are
-/// in the screen-reader label; the icon and the colour say boat or truck.
-/// Pills that would cover a higher-ranked one wait until the map is zoomed in.
-class PocketLabelsLayer extends ConsumerWidget {
-  final ValueChanged<Pocket> onTap;
-
-  const PocketLabelsLayer({super.key, required this.onTap});
-
-  @override
-  Widget build(BuildContext context, WidgetRef ref) {
-    final l = AppLocalizations.of(context)!;
-    final camera = MapCamera.of(context);
-    final selected = ref.watch(selectedPocketIdProvider);
-    final scale = MediaQuery.textScalerOf(context).scale(1);
-    final rankOf = {for (final r in ref.watch(rankedMissionsProvider)) r.mission.pocketId: r};
-    final width = 64.0 * scale, height = (minTapTarget * scale).clamp(minTapTarget, 80.0);
-    final ordered = [...ref.watch(loadedBundleProvider).pockets]
-      ..sort(
-        (a, b) => (a.id == selected ? -1 : rankOf[a.id]!.rank).compareTo(b.id == selected ? -1 : rankOf[b.id]!.rank),
-      );
-
-    final placed = <Rect>[];
-    final markers = <Marker>[];
-    for (final pocket in ordered) {
-      final box = Rect.fromCenter(center: camera.latLngToScreenOffset(pocket.point), width: width, height: height);
-      if (placed.any(box.overlaps)) continue;
-      placed.add(box);
-      final ranked = rankOf[pocket.id]!;
-      final tone = modeTone(pocket.accessMode);
-      final isSelected = pocket.id == selected;
-      markers.add(
-        Marker(
-          key: ValueKey('area-pill-${pocket.id}'),
-          point: pocket.point,
-          width: width,
-          height: height,
-          child: GestureDetector(
-            behavior: HitTestBehavior.opaque,
-            onTap: () => onTap(pocket),
-            child: Semantics(
-              button: true,
-              label: l.areaMarkerLabel(
-                '${ranked.rank}',
-                l.areaName(ranked, rankOf.values.toList()),
-                modeWords(l, pocket.accessMode),
-              ),
-              excludeSemantics: true,
-              child: Center(
-                child: Container(
-                  padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
-                  decoration: BoxDecoration(
-                    color: tone.tint,
-                    borderRadius: BorderRadius.circular(20),
-                    border: Border.all(color: isSelected ? AppColors.ink : tone.strong, width: isSelected ? 3 : 2),
-                  ),
-                  child: Row(
-                    mainAxisSize: MainAxisSize.min,
-                    children: [
-                      Icon(modeIcon(pocket.accessMode), size: 16, color: tone.text),
-                      const SizedBox(width: 4),
-                      Text(
-                        '${ranked.rank}',
-                        style: TextStyle(color: tone.text, fontSize: 14, fontWeight: FontWeight.w700),
-                      ),
-                    ],
-                  ),
-                ),
-              ),
-            ),
-          ),
-        ),
-      );
-    }
-    return MarkerLayer(markers: markers);
-  }
-}
-
-/// Safest is solid teal, shortest dashed brown. Dashed goes on top so both show
+/// Safest is solid violet, shortest dashed brown, both with a white edge. Dashed goes on top so both show
 /// where the two routes are the same. With a pocket selected, only its routes show.
 class RoutesLayer extends ConsumerStatefulWidget {
   final ValueChanged<List<RouteLine>> onTap;
@@ -193,8 +66,8 @@ class _RoutesLayerState extends ConsumerState<RoutesLayer> {
         hitValue: route,
         strokeWidth: (safest ? 5 : 2.5) + (emphasis ? 4 : 0),
         color: (safest ? AppColors.safestRoute : AppColors.shortestRoute).withValues(alpha: opacity),
-        borderStrokeWidth: emphasis ? 2 : 0,
-        borderColor: AppColors.ink,
+        borderStrokeWidth: safest || emphasis ? 2 : 0,
+        borderColor: emphasis ? AppColors.ink : AppColors.surface,
         pattern: safest ? const StrokePattern.solid() : StrokePattern.dashed(segments: const [9, 6]),
       );
     }

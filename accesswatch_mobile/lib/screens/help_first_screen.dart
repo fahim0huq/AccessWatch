@@ -14,7 +14,7 @@ import '../widgets/mission_detail_sections.dart' show showAlertPreview;
 import '../widgets/ui/kit.dart';
 import '../widgets/ui/look.dart';
 
-/// Help first: every area, most urgent first, in the order the app ranks them
+/// Who needs help: every area, most urgent first, in the order the app ranks them
 /// (the published ranking, or the user's weights from About > Advanced).
 class HelpFirstScreen extends ConsumerStatefulWidget {
   const HelpFirstScreen({super.key});

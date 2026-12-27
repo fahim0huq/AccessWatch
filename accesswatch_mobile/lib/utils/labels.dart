@@ -133,8 +133,12 @@ extension BundleLabels on AppLocalizations {
     return placesAnd(list.sublist(0, list.length - 1).join(', '), list.last);
   }
 
-  /// Known events get a translated name; any other shows its id from the data.
-  String eventName(String event) => event == 'mozambique_flood_2026' ? eventMozambique2026 : event;
+  /// What the route numbers rest on; the depot clause follows the data's own flags.
+  String routesNote(Set<QualityFlag> flags) => flags.contains(QualityFlag.depotAutoSelected)
+      ? routesIllustrative
+      : flags.contains(QualityFlag.depotAssumed)
+      ? routesIllustrativeAssumed
+      : routesIllustrativePlain;
 }
 
 /// A modelled count shown as "about": to the nearest 100 from a thousand, else the nearest 10.
