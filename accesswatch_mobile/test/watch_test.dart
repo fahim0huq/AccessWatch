@@ -86,7 +86,7 @@ void main() {
       findsOneWidget,
     );
     expect(find.descendant(of: card, matching: find.text(en.dataAvailable)), findsOneWidget);
-    expect(find.text(en.liveEventsEmpty), findsOneWidget);
+    expect(find.text('${en.liveEventsEmpty} ${en.liveEventsOnly(nameEn, 'January 2026')}'), findsOneWidget);
     expect(find.byType(LiveEventsEmpty), findsOneWidget);
   });
 
@@ -206,7 +206,7 @@ void main() {
       semantics.dispose();
       await pumpApp(tester, bundle, locale: locale, height: 844, textScale: 2.0);
       await openWatch(tester);
-      await scrollTo(tester, find.text(l.liveEventsEmpty));
+      await scrollTo(tester, find.textContaining(l.liveEventsEmpty));
       expect(tester.takeException(), isNull);
       await tester.tap(find.byKey(const ValueKey('nav-map')));
       await tester.pumpAndSettle();

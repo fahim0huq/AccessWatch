@@ -37,7 +37,7 @@ EdgeInsets _focusPadding(BuildContext context) => EdgeInsets.fromLTRB(48, _overl
 LatLngBounds _latLngBounds(GeoBounds b) => LatLngBounds(LatLng(b.south, b.west), LatLng(b.north, b.east));
 
 /// The Map tab: the real layers full screen, a few words on top, and one
-/// summary card with the way to Help first.
+/// summary card with the way to Who needs help.
 class MapScreen extends ConsumerStatefulWidget {
   const MapScreen({super.key});
 

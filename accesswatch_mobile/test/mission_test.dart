@@ -154,7 +154,7 @@ void main() {
   });
 
   group('sliders', () {
-    testWidgets('re-rank Help first, say so there, and reset', (tester) async {
+    testWidgets('re-rank Who needs help, say so there, and reset', (tester) async {
       await openMissions(tester);
       final published = order(tester);
       expect(find.text(en.customWeightsNote), findsNothing);

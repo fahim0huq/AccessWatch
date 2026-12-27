@@ -1,4 +1,4 @@
-// Help first: the Vehicle filter and alerts for a whole group of areas.
+// Who needs help: the Vehicle filter and alerts for a whole group of areas.
 import 'package:accesswatch_mobile/data/bundle_repository.dart';
 import 'package:accesswatch_mobile/data/models/enums.dart';
 import 'package:accesswatch_mobile/l10n/app_localizations.dart';

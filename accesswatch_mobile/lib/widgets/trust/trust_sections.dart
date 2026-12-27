@@ -142,10 +142,15 @@ class SourcesSection extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final l = AppLocalizations.of(context)!;
+    final quality = ref.watch(loadedBundleProvider).quality;
     return TrustCard(
       title: l.dataSources,
       children: [
-        for (final source in ref.watch(loadedBundleProvider).quality.dataSources) _Source(source: source),
+        for (final source in quality.dataSources) _Source(source: source),
+        _Source(
+          source: DataSource(l.sourceEmsName(quality.emsActivation), url: quality.emsUrl),
+          notes: [l.sourceEmsUse, l.sourceEmsCredit('${quality.ems.imageTime.year}', quality.emsActivation)],
+        ),
         const SizedBox(height: 4),
         Text(l.notAffiliated, style: trustMuted),
       ],
@@ -155,8 +160,9 @@ class SourcesSection extends ConsumerWidget {
 
 class _Source extends StatelessWidget {
   final DataSource source;
+  final List<String> notes;
 
-  const _Source({required this.source});
+  const _Source({required this.source, this.notes = const []});
 
   @override
   Widget build(BuildContext context) {
@@ -183,6 +189,7 @@ class _Source extends StatelessWidget {
             ],
           ),
           if (source.licence != null) Text(l.sourceLicence(source.licence!), style: trustMuted),
+          for (final note in notes) Text(note, style: trustMuted),
         ],
       ),
     );

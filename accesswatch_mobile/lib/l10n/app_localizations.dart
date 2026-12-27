@@ -128,12 +128,6 @@ abstract class AppLocalizations {
   /// **'Try again'**
   String get retry;
 
-  /// No description provided for @eventMozambique2026.
-  ///
-  /// In en, this message translates to:
-  /// **'Mozambique flood, January 2026'**
-  String get eventMozambique2026;
-
   /// No description provided for @floodAreaKm2.
   ///
   /// In en, this message translates to:
@@ -803,6 +797,18 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Distances and times are estimates, and the route starts from the auto-selected depot.'**
   String get routesIllustrative;
+
+  /// No description provided for @routesIllustrativeAssumed.
+  ///
+  /// In en, this message translates to:
+  /// **'Distances and times are estimates, and the route starts from the assumed aid depot.'**
+  String get routesIllustrativeAssumed;
+
+  /// No description provided for @routesIllustrativePlain.
+  ///
+  /// In en, this message translates to:
+  /// **'Distances and times are estimates.'**
+  String get routesIllustrativePlain;
 
   /// No description provided for @sheetServiceType.
   ///
@@ -1488,6 +1494,24 @@ abstract class AppLocalizations {
   /// **'DOI: {doi}'**
   String sourceDoi(String doi);
 
+  /// No description provided for @sourceEmsName.
+  ///
+  /// In en, this message translates to:
+  /// **'Copernicus Emergency Management Service, {activation}'**
+  String sourceEmsName(String activation);
+
+  /// No description provided for @sourceEmsUse.
+  ///
+  /// In en, this message translates to:
+  /// **'The official flood map. Used to calibrate our flood map, and shown in Compare and the EMS layer.'**
+  String get sourceEmsUse;
+
+  /// No description provided for @sourceEmsCredit.
+  ///
+  /// In en, this message translates to:
+  /// **'Credit: Copernicus Emergency Management Service (© {year} European Union), {activation}'**
+  String sourceEmsCredit(String year, String activation);
+
   /// No description provided for @sourceLicence.
   ///
   /// In en, this message translates to:
@@ -1575,7 +1599,7 @@ abstract class AppLocalizations {
   /// No description provided for @mapSemanticsLabel.
   ///
   /// In en, this message translates to:
-  /// **'Flood map. The same areas are listed on the Help first tab.'**
+  /// **'Flood map. The same areas are listed on the Who needs help tab.'**
   String get mapSemanticsLabel;
 
   /// No description provided for @alreadyAtClinic.
@@ -1899,8 +1923,8 @@ abstract class AppLocalizations {
   /// No description provided for @trySampleSpot.
   ///
   /// In en, this message translates to:
-  /// **'Try a sample spot in Chókwè'**
-  String get trySampleSpot;
+  /// **'Try a sample spot in {place}'**
+  String trySampleSpot(String place);
 
   /// No description provided for @sampleNotice.
   ///
@@ -2667,8 +2691,14 @@ abstract class AppLocalizations {
   /// No description provided for @liveEventsEmpty.
   ///
   /// In en, this message translates to:
-  /// **'No live events connected yet. When live satellite data is connected, current floods and flooding from cyclones will appear here. For now only the January 2026 Mozambique flood has data.'**
+  /// **'No live events connected yet. When live satellite data is connected, current floods and flooding from cyclones will appear here.'**
   String get liveEventsEmpty;
+
+  /// No description provided for @liveEventsOnly.
+  ///
+  /// In en, this message translates to:
+  /// **'For now only one event has data: {event}, {month}.'**
+  String liveEventsOnly(String event, String month);
 
   /// No description provided for @selectHint.
   ///

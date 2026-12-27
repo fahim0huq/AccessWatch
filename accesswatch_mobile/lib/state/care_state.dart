@@ -3,6 +3,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:latlong2/latlong.dart' show Distance, LatLng;
 
 import '../data/models/enums.dart';
+import '../data/models/mission.dart';
 import '../data/models/service_point.dart';
 import '../data/my_spot.dart';
 import '../data/routing.dart';
@@ -39,6 +40,17 @@ final sampleSpotProvider = Provider<ServicePoint?>((ref) {
         if (analyzeSpot(bundle, s.point) case final spot when spot.usable && !spot.inFlood) s,
   ]..sort((a, b) => distance(b.point, depot.first).compareTo(distance(a.point, depot.first)));
   return markets.isEmpty ? null : markets.first;
+});
+
+/// The place named by the data's area nearest to [sampleSpotProvider].
+final sampleSpotPlaceProvider = Provider<String?>((ref) {
+  final spot = ref.watch(sampleSpotProvider);
+  final bundle = ref.watch(loadedBundleProvider);
+  if (spot == null || bundle.missions.isEmpty) return null;
+  const distance = Distance();
+  final point = {for (final p in bundle.pockets) p.id: p.point};
+  double away(Mission m) => distance(point[m.pocketId]!, spot.point);
+  return bundle.missions.reduce((a, b) => away(b) < away(a) ? b : a).nearestPlace;
 });
 
 /// Road node of each clinic.
