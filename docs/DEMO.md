@@ -125,6 +125,9 @@ danger, call your local emergency number."
    flutter build web --release
    ```
 
+   On GitHub, `.github/workflows/web.yml` does this for every change on `main` and publishes the
+   result to GitHub Pages.
+
 The field dictionary for every output and bundle file is `docs/SCHEMA.md`. If the notebook adds a
 new quality flag, the builder stops and names it: add it to `KNOWN_FLAGS` in
 `tools/bundle/quality.py`, to `QualityFlag` in the app and to both ARB files (including its plain
