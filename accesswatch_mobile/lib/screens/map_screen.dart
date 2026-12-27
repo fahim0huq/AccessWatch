@@ -2,12 +2,14 @@ import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_map/flutter_map.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:go_router/go_router.dart';
 import 'package:latlong2/latlong.dart' show LatLng;
 
 import '../data/bundle_repository.dart';
 import '../data/models/manifest.dart';
 import '../data/models/route_line.dart';
 import '../l10n/app_localizations.dart';
+import '../router.dart';
 import '../state/care_state.dart';
 import '../state/location.dart';
 import '../state/map_state.dart';
@@ -23,6 +25,8 @@ import '../widgets/map/full_screen_map.dart';
 import '../widgets/map/map_layer_list.dart';
 import '../widgets/map/map_overlay.dart';
 import '../widgets/map/routes_panel.dart';
+import '../widgets/wide/wide.dart';
+import '../widgets/wide/wide_map_controls.dart';
 
 const _tileUrl = 'https://tile.openstreetmap.org/{z}/{x}/{y}.png';
 const _userAgentPackage = 'com.accesswatch.app';
@@ -31,8 +35,16 @@ const _userAgentPackage = 'com.accesswatch.app';
 /// buttons on the right, so nothing fitted sits under them.
 double _overlayHeight(BuildContext context) =>
     64 + 48 + 56 * MediaQuery.textScalerOf(context).scale(1).clamp(1.0, mapOverlayMaxTextScale);
-EdgeInsets _fitPadding(BuildContext context) => EdgeInsets.fromLTRB(16, _overlayHeight(context), 72, 16);
-EdgeInsets _focusPadding(BuildContext context) => EdgeInsets.fromLTRB(48, _overlayHeight(context), 80, 48);
+EdgeInsets _fitPadding(BuildContext context) =>
+    isWide(context) ? _wideFit : EdgeInsets.fromLTRB(16, _overlayHeight(context), 72, 16);
+EdgeInsets _focusPadding(BuildContext context) =>
+    isWide(context) ? _wideFocus : EdgeInsets.fromLTRB(48, _overlayHeight(context), 80, 48);
+
+/// Room for the chips above and the buttons on the right of the wide map.
+const _wideFit = EdgeInsets.fromLTRB(40, 76, 84, 40);
+
+/// Below, also room for the name under the depot.
+const _wideFocus = EdgeInsets.fromLTRB(40, 76, 84, 72);
 
 LatLngBounds _latLngBounds(GeoBounds b) => LatLngBounds(LatLng(b.south, b.west), LatLng(b.north, b.east));
 
@@ -103,7 +115,12 @@ class _MapScreenState extends ConsumerState<MapScreen> with ShowsLocation {
       return;
     }
     final pocket = _bundle.pockets.firstWhere((p) => p.id == pocketId);
-    _fitPoints([for (final polygon in pocket.polygons) ...polygon.outer], 15);
+    // A wide screen shows the area together with the route drawn to it.
+    final route = isWide(context) ? ref.read(selectedRouteProvider) : null;
+    _fitPoints([
+      for (final polygon in pocket.polygons) ...polygon.outer,
+      if (route?.pocketId == pocketId) ...route!.points,
+    ], 15);
   }
 
   /// The map loads its first tiles before it applies initialCameraFit and does
@@ -124,6 +141,8 @@ class _MapScreenState extends ConsumerState<MapScreen> with ShowsLocation {
   void _openPocket(String id) {
     if (ref.read(mapFullScreenProvider)) {
       ref.read(fullScreenAreaProvider.notifier).state = id;
+    } else if (isWide(context)) {
+      context.go(AppRoutes.area(id));
     } else {
       showAreaSheet(context, ref, id);
     }
@@ -154,7 +173,9 @@ class _MapScreenState extends ConsumerState<MapScreen> with ShowsLocation {
     ref.listen<String?>(selectedPocketIdProvider, (_, id) => _focus(id));
     ref.listen<CareRouteOnMap?>(careRouteOnMapProvider, (_, route) => _showCareRoute(route));
     ref.listen<RouteLine?>(selectedRouteProvider, (_, route) {
-      if (route != null && _ready && route.points.length > 1) _fitPoints(route.points, 16);
+      if (route == null || !_ready || route.points.length < 2) return;
+      final open = ref.read(selectedPocketIdProvider);
+      open == route.pocketId ? _focus(open) : _fitPoints(route.points, 16);
     });
     ref.listen<String?>(routesPanelRequestProvider, (_, pocketId) {
       if (pocketId == null) return;
@@ -173,6 +194,7 @@ class _MapScreenState extends ConsumerState<MapScreen> with ShowsLocation {
     final bundle = ref.watch(loadedBundleProvider);
     final full = ref.watch(mapFullScreenProvider);
     final selecting = ref.watch(mapSelectingProvider);
+    final wide = isWide(context);
     // In full screen, Back leaves full screen first.
     return PopScope(
       canPop: !full && !selecting,
@@ -225,7 +247,9 @@ class _MapScreenState extends ConsumerState<MapScreen> with ShowsLocation {
                     Positioned.fill(
                       child: SafeArea(
                         bottom: false,
-                        child: full
+                        child: wide
+                            ? WideMapControls(onLocate: _locate, onFit: _fitAll, onZoom: _zoom)
+                            : full
                             ? FullScreenControls(onLocate: _locate, onFit: _fitFlood, onZoom: _zoom)
                             : Column(
                                 crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -266,7 +290,7 @@ class _MapScreenState extends ConsumerState<MapScreen> with ShowsLocation {
                 ],
               ),
             ),
-            if (!full && !selecting) MapSummaryCard(key: TourTargets.summaryCard),
+            if (!full && !selecting && !wide) MapSummaryCard(key: TourTargets.summaryCard),
           ],
         ),
       ),

@@ -37,6 +37,25 @@ class ModeChip extends StatelessWidget {
       StatusChip(icon: modeIcon(mode), label: modeWords(AppLocalizations.of(context)!, mode), tone: modeTone(mode));
 }
 
+/// The rank as the map's own marker shows it: white on the solid mode colour.
+class SolidRank extends StatelessWidget {
+  final int rank;
+  final AccessMode mode;
+
+  const SolidRank({super.key, required this.rank, required this.mode});
+
+  @override
+  Widget build(BuildContext context) => Container(
+        width: 34,
+        height: 34,
+        alignment: Alignment.center,
+        decoration: BoxDecoration(color: modeMapColor(mode), shape: BoxShape.circle),
+        child: Text('$rank',
+            textScaler: TextScaler.noScaling,
+            style: const TextStyle(fontSize: 16, fontWeight: FontWeight.w700, color: AppColors.surface)),
+      );
+}
+
 /// The colour an area is drawn with on the map.
 Color modeMapColor(AccessMode mode) => modeTone(mode).strong;
 

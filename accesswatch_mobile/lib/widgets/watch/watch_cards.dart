@@ -2,17 +2,16 @@
 // empty live list.
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:go_router/go_router.dart';
 
 import '../../data/models/watch_event.dart';
 import '../../l10n/app_localizations.dart';
-import '../../router.dart';
 import '../../state/providers.dart';
 import '../../state/watch_state.dart';
 import '../../theme/app_theme.dart';
 import '../../utils/labels.dart';
 import '../ui/kit.dart';
 import '../ui/look.dart';
+import '../wide/wide.dart';
 
 String eventKindWords(AppLocalizations l, EventKind kind) => switch (kind) {
   EventKind.flood => l.watchKindFlood,
@@ -75,7 +74,7 @@ class KindSwitch extends StatelessWidget {
 /// Watch [event] and show it on the Map.
 void goWatch(BuildContext context, WidgetRef ref, WatchEvent event) {
   watchEvent(ref, event);
-  context.go(AppRoutes.map);
+  showMap(context);
 }
 
 /// An event with satellite data: name, kind, scene dates, and Watch this area.

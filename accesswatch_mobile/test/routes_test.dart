@@ -6,6 +6,7 @@ import 'package:accesswatch_mobile/l10n/app_localizations.dart';
 import 'package:accesswatch_mobile/l10n/app_localizations_en.dart';
 import 'package:accesswatch_mobile/l10n/app_localizations_pt.dart';
 import 'package:accesswatch_mobile/state/route_view.dart';
+import 'package:accesswatch_mobile/theme/app_theme.dart';
 import 'package:accesswatch_mobile/utils/labels.dart';
 import 'package:accesswatch_mobile/widgets/help/area_card.dart';
 import 'package:accesswatch_mobile/widgets/map/feature_layers.dart';
@@ -105,7 +106,7 @@ void main() {
     await tester.pumpAndSettle();
     final container = ProviderScope.containerOf(tester.element(find.byType(FlutterMap)));
     expect(sameRoute(container.read(highlightedRouteProvider), p03), isTrue);
-    expect(drawn(tester).where((p) => p.borderStrokeWidth > 0).single.hitValue, p03);
+    expect(drawn(tester).where((p) => p.borderColor == AppColors.ink).single.hitValue, p03);
     expect(find.text(en.routesIllustrativeAssumed), findsOneWidget);
   });
 

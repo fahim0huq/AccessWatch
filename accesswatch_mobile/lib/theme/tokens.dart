@@ -43,11 +43,15 @@ class AppColors {
   static const floodMedium = Color(0xFF3182BD);
   static const floodDeep = Color(0xFF08306B);
   static const floodBaseline = Color(0xFF7C3AED);
-  static const safestRoute = truck;
+  // Violet, so a route never looks like flood water or an area that a truck can reach.
+  static const safestRoute = brand;
   static const shortestRoute = Color(0xFF8D5A3C);
   static const careRoute = Color(0xFFC026D3);
   static const me = Color(0xFF1D5FA8);
   static const mapBackground = Color(0xFFE6E8F5);
+
+  /// Laid over the base map outside the radar area.
+  static const mapOutside = Color(0x80EEF0F6);
 
   // Road status on the map: who can still use each road piece.
   static const roadAnyCar = reach;
@@ -84,8 +88,9 @@ class AppGradients {
   static const neutralTile = LinearGradient(colors: [AppColors.surfaceMuted, AppColors.surfaceMuted]);
 }
 
-/// Soft violet page shadows.
+/// Soft violet page shadows, and a neutral one for what floats on the map.
 class AppShadows {
+  static const map = [BoxShadow(color: Color(0x401B1640), blurRadius: 6, offset: Offset(0, 2))];
   static const card = [BoxShadow(color: AppColors.shadow, blurRadius: 18, offset: Offset(0, 6))];
   static const floating = [BoxShadow(color: AppColors.shadow, blurRadius: 24, offset: Offset(0, 8))];
 }

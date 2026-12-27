@@ -1923,7 +1923,7 @@ abstract class AppLocalizations {
   /// No description provided for @trySampleSpot.
   ///
   /// In en, this message translates to:
-  /// **'Try a sample spot in {place}'**
+  /// **'Try a sample spot: {place}'**
   String trySampleSpot(String place);
 
   /// No description provided for @sampleNotice.
@@ -2831,6 +2831,42 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'STEP {n} OF {total}'**
   String tourStepOf(String n, String total);
+
+  /// No description provided for @allAreas.
+  ///
+  /// In en, this message translates to:
+  /// **'All areas'**
+  String get allAreas;
+
+  /// No description provided for @filterVehicleShort.
+  ///
+  /// In en, this message translates to:
+  /// **'Vehicle {count}'**
+  String filterVehicleShort(String count);
+
+  /// No description provided for @legendRadarArea.
+  ///
+  /// In en, this message translates to:
+  /// **'Area covered by the radar map'**
+  String get legendRadarArea;
+
+  /// No description provided for @routeByWater.
+  ///
+  /// In en, this message translates to:
+  /// **'{km} km of it by water'**
+  String routeByWater(String km);
+
+  /// No description provided for @depthShort.
+  ///
+  /// In en, this message translates to:
+  /// **'About {mean} m deep on average, up to about {max} m'**
+  String depthShort(String mean, String max);
+
+  /// No description provided for @tourListBody.
+  ///
+  /// In en, this message translates to:
+  /// **'This list shows the areas that are cut off or hard to reach, most urgent first. Click one to see it on the map.'**
+  String get tourListBody;
 
   /// No description provided for @tourMapTitle.
   ///
