@@ -4,7 +4,7 @@ Shows who a flood has cut off, and how a team can reach them, using NASA-ISRO NI
 Built for NASA Space Apps 2026. The current data covers the January 2026 flood around Chókwè and Guija, Mozambique.
 
 <!-- Add 2-3 screenshots or a GIF here. This is the most important missing piece. -->
-<!-- Add the live link here once GitHub Pages is on. -->
+**Live demo:** https://fahim0huq.github.io/AccessWatch/
 
 ## Features
 
