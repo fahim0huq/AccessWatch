@@ -1,10 +1,12 @@
+<img src="docs/hero-accesswatch.webp" width="100%" alt="AccessWatch map of flooded areas near Chókwè, ranked by urgency">
+
+<a href="https://fahim0huq.github.io/AccessWatch/"><img src="docs/btn-demo.webp" height="44" alt="Open the live demo"></a>
+
 # AccessWatch
 
 Shows who a flood has cut off, and how a team can reach them, using NASA-ISRO NISAR radar.
 Built for NASA Space Apps 2026. The current data covers the January 2026 flood around Chókwè and Guija, Mozambique.
 
-<!-- Add 2-3 screenshots or a GIF here. This is the most important missing piece. -->
-**Live demo:** https://fahim0huq.github.io/AccessWatch/
 
 ## Features
 
